@@ -15,7 +15,12 @@ app.use(cors());
 
 // Connect to MongoDB
 const connectToMongo = require("./db");
-connectToMongo();
+const createAdminUser = require("./utils/createAdminUser");
+connectToMongo()
+  .then(() => createAdminUser())
+  .catch((err) => {
+    console.error("Database connection failed during startup:", err);
+  });
 
 
 

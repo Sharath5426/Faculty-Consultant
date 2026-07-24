@@ -1,190 +1,197 @@
+# Tutor-Time
 
-# Student-Teacher Booking Appointment System
-
-This is a MERN stack project designed to facilitate the booking of appointments between students and teachers. The system includes functionalities for admins to manage teachers, for teachers to manage their appointments, and for students to book appointments with teachers.
+A MERN stack Student-Teacher Booking Appointment System that allows students to book appointments with teachers, teachers to manage schedules and approvals, and admins to manage users and appointments.
 
 ## Table of Contents
+- [Project Summary](#project-summary)
 - [Features](#features)
-- [System Modules](#system-modules)
-  - [Admin](#admin)
-  - [Teacher](#teacher)
-  - [Student](#student)
-- [Tech-Stack-Used](#tech-stack-used)
+- [User Roles](#user-roles)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
 - [Installation](#installation)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [Login Acess](#login)
+- [Environment Configuration](#environment-configuration)
+- [Running the Project](#running-the-project)
+- [Login Credentials](#login-credentials)
+- [Project Workflow](#project-workflow)
+- [Future Improvements](#future-improvements)
 - [Contributing](#contributing)
+- [License](#license)
+
+## Project Summary
+
+The Tutor-Time application is designed to simplify appointment booking between students and teachers. It provides role-based access for:
+- Admins: manage teachers and approve student registrations
+- Teachers: manage appointments, approve requests, and communicate with students
+- Students: register, book appointments, and message teachers
+
+This project is built using React for the frontend and Node.js with Express and MongoDB for the backend.
 
 ## Features
-- Admin management for adding, updating, and deleting teachers and approving student registrations.
-- Teacher functionalities for managing their appointment schedules, approving/cancelling appointments, sending email alerts to students, viewing messages, and viewing all appointments.
-- Student functionalities for registering, booking appointments with teachers, sending email alerts to teachers, and sending messages.
 
-## System Modules
+- User registration and login for students, teachers, and admin
+- Admin dashboard for teacher management and student approval
+- Teacher dashboard for viewing and accepting appointment requests
+- Student booking flow for choosing available appointments
+- Email notifications for appointment requests and approvals
+- JWT authentication and protected API routes
+- Role-based access control
+
+## User Roles
 
 ### Admin
-- Add Teacher (Name, Department, Subject, etc.)
-- Update/Delete Teacher
-- Approve Registration Student
+- View all teachers
+- Approve student registrations
+- Create teacher accounts
+- Manage teacher records
 
 ### Teacher
-- Login
-- Schedule Appointment
-- Approve/Cancel Appointment
-- Send Email Alerts to Students
-- View Messages
-- View All Appointments
+- View pending student appointment requests
+- Approve or reject appointments
+- Send messages to students
+- View appointment schedule
 
 ### Student
-- Register
-- Login
-- Book Appointment
-- Send Email Alert to Teacher
-- Send Message
+- Register and login
+- Browse available teachers and appointment slots
+- Book appointments
+- Send messages to teachers
 
-## Tech-Stack-Used
+## Technology Stack
 
 **Frontend**
-```bash
-vite (bundler-react)
-tailwindcss (styling)
-react-icons (icons)
-react-router-dom (routing)
-react-toastify (notify)
-axios (API)
-```
+- React
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
+- React Hot Toast
+
 **Backend**
-```bash
-express (API)
-jwt-token (token)
-nodemail (MAIL)
-bcrypt (encryption)
-```
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcrypt
+- Nodemailer
+
+## Architecture
+
+- Frontend: Single-page React application with route-based pages for admin, teacher, and student.
+- Backend: Express REST API with MongoDB persistence.
+- Authentication: JWT tokens stored in frontend localStorage and sent in Bearer authorization headers.
+- Email: Nodemailer for SMTP email notifications.
 
 ## Installation
 
-To run this project locally, follow these steps:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment.git
+   ```
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment
-    ```
+2. Install backend dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
 
-2. **Install backend dependencies:**
-    ```bash
-    cd backend
-    npm install
-    ```
+3. Install frontend dependencies:
+   ```bash
+   cd ../frontend
+   npm install
+   ```
 
-3. **Install frontend dependencies:**
-    ```bash
-    cd frontend
-    npm install
-    ```
+## Environment Configuration
 
-4. **Set up environment variables for the backend:**
+### Backend `.env`
 
-    Create a `.env` file in the `backend` directory with the following content:
-    ```env
-    DB_URL=''
-    JWT_KEY = ''
-    PORT = 5000
+Create a `.env` file inside the `backend` folder with:
 
-    # mail integration 
+```env
+DB_URL='mongodb://127.0.0.1:27017/classroom'
+JWT_KEY='your_jwt_secret'
+PORT=5000
 
-    MAIL_HOST = smtp.gmail.com
-    MAIL_USER = 'your_mail'
-    MAIL_PASS = 
-    ```
+MAIL_HOST=smtp.gmail.com
+MAIL_USER='your_email@example.com'
+MAIL_PASS='your_email_password'
+```
 
-5. **Run the backend server:**
-    ```bash
-    cd backend
-    npm run dev
-    ```
+> If using Gmail, use an app password or enable SMTP access.
 
-6. **Run the frontend server:**
-    ```bash
-    cd frontend
-    npm run dev
-    ```
-7. **Set up environment variables for frontend:**
+### Frontend `.env` or `.env.local`
 
-    Create a `.env.local` file in the `frontend` directory with the following content:
-    ```env
-    VITE_BACKEND_URL='http://localhost:5000'
-    ``` 
+Create a `.env` file inside the `frontend` folder with:
 
-The application should now be running on `http://localhost:5173/`.
+```env
+VITE_BACKEND_URL=http://localhost:5000
+```
 
-## Usage
+## Running the Project
 
-1. **Admin:**
-    - Log in to the admin dashboard.
-    - Add, update, or delete teachers.
-    - Approve student registrations.
+### Start the backend
 
-2. **Teacher:**
-    - Log in to the teacher portal.
-    - Schedule, approve, or cancel appointments.
-    - Send email alerts to students.
-    - View messages and all appointments.
+```bash
+cd backend
+npm run dev
+```
 
-3. **Student:**
-    - Register and log in to the student portal.
-    - Book appointments with teachers.
-    - Send email alerts and messages to teachers.
+### Start the frontend
 
-## Screenshots
+```bash
+cd frontend
+npm run dev
+```
 
-Landing Page 
+Visit `http://localhost:5173` in your browser.
 
-![landingpage Dark](https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment/assets/97178716/d3d4b1ef-e3ff-413e-afd4-3dabce321705)
+## Login Credentials
 
-Student Dashboard
+The project includes a seeded admin account on backend startup:
 
-![student dashboard dark](https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment/assets/97178716/ab39e093-3bad-4101-982d-5eb459593580)
+- **Admin**
+  - Email: `admin@gmail.com`
+  - Password: `admin`
 
-Teacher Dashboard
+If the admin does not exist, it will be created automatically when the backend starts.
 
-![teacher d Dark](https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment/assets/97178716/ab56fb55-e38f-47d9-9622-0e48257d06e5)
+### Example student and teacher credentials (if seeded manually)
 
+- **Student**
+  - Email: `student@gmail.com`
+  - Password: `pass123`
 
-Admin Dashboard
+- **Teacher**
+  - Email: `teacher@gmail.com`
+  - Password: `pass123`
 
-![admin ](https://github.com/rudrax14/MERN_STACK-StudentTeacher-Booking-Appointment/assets/97178716/5a3a856a-e26c-4e83-8179-1bb4da6ee810)
+## Project Workflow
 
-## Login
+1. Admin logs in and creates teacher accounts.
+2. Students register and log in.
+3. Students request appointments with teachers.
+4. Teachers approve or reject appointment requests.
+5. Email notifications are sent for key actions.
 
-**Student**
- ```bash
-email: student@gmail.com
-Password: pass123
- ```
-**Teacher**
- ```bash
-email: teacher@gmail.com
-Password: pass123
- ```
-**Admin**
- ```bash
-email: admin@gmail.com
-Password: admin
- ```
-**Note: Don't Spam**
+## Future Improvements
+
+- Add appointment calendar view
+- Add search and filter for teachers and appointments
+- Add mobile-responsive UI improvements
+- Add real-time notifications and chat
+- Add audit logs and analytics
 
 ## Contributing
 
-Contributions are welcome! Please follow these steps:
+Contributions are welcome.
 
 1. Fork the repository.
-2. Create your feature branch: `git checkout -b feature/YourFeature`
+2. Create a new branch: `git checkout -b feature/YourFeature`
 3. Commit your changes: `git commit -m 'Add some feature'`
 4. Push to the branch: `git push origin feature/YourFeature`
 5. Open a pull request.
 
-## Thank You 
+## License
 
-**Keep Coding**
+This project is provided as-is for learning and demo purposes.
 
